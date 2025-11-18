@@ -1,14 +1,53 @@
 import Image from "next/image";
+import Link from "next/link";
+import styles from "./page.module.css";
 
 export default function Home() {
   return (
-    <main>
-      <div>
-        <h2>Welcome to the Product Jam Starter Kit</h2>
-        <p>
-          Feel free to look around, edit the source code and navigate to the
-          demos.
+    <main className={styles.container}>
+      <div className={styles.welcomeSection}>
+        <h1 className={styles.title}>Welcome To My Website</h1>
+        <p className={styles.subtitle}>
+          Explore the different parts of the application below.
         </p>
+      </div>
+
+      <div className={styles.projectsGrid}>
+        <Link href="/tic-tac-toe" className={styles.projectCard}>
+          <div className={styles.cardContent}>
+            <h2 className={styles.cardTitle}>1. Tic-Tac-Toe</h2>
+            <p className={styles.cardDescription}>
+              A classic game of X and O built with React. Play against yourself
+              and try to get three in a row!
+            </p>
+            <span className={styles.cardLink}>Play Game →</span>
+          </div>
+        </Link>
+
+        <Link href="/art" className={styles.projectCard}>
+          <div className={styles.cardContent}>
+            <h2 className={styles.cardTitle}>2. Art Gallery</h2>
+            <p className={styles.cardDescription}>
+              Browse beautiful artworks from the Metropolitan Museum of Art
+              collection. Discover random pieces from different departments.
+            </p>
+            <span className={styles.cardLink}>View Gallery →</span>
+          </div>
+        </Link>
+
+        <Link href="/design" className={styles.projectCard}>
+          <div className={styles.cardContent}>
+            <h2 className={styles.cardTitle}>3. Design Showcase</h2>
+            <p className={styles.cardDescription}>
+              Explore the DuoGami design implementation - an origami learning
+              app concept with beautiful illustrations.
+            </p>
+            <span className={styles.cardLink}>See Design →</span>
+          </div>
+        </Link>
+      </div>
+
+      <div className={styles.logosSection}>
         <Image
           src="/huji.svg"
           alt="HUJI Logo"
@@ -19,37 +58,10 @@ export default function Home() {
         <Image
           src="/bezalel.svg"
           alt="Bezalel Logo"
-          className="item"
           width="80"
           height="80"
           priority
         />
-        <div>
-          <h2>Lorem Ipsum</h2>
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec
-            faucibus sit amet nunc nec vehicula. Fusce ornare nec nulla non
-            imperdiet. Fusce vel sodales justo. Sed efficitur arcu lorem, at
-            iaculis odio ultricies et. Duis rutrum urna nec elit bibendum, sed
-            hendrerit nulla posuere. Vestibulum vestibulum, ante non tincidunt
-            posuere, dui arcu lacinia nisl, nec rhoncus massa arcu ac ipsum. Nam
-            congue interdum tortor, eu dignissim massa scelerisque vitae. Sed
-            ultricies bibendum congue. Praesent non magna id ligula maximus
-            luctus. Donec vitae nibh quis neque luctus sagittis et eget nunc.
-            Aliquam id ullamcorper lacus. Lorem ipsum dolor sit amet,
-            consectetur adipiscing elit. Pellentesque habitant morbi tristique
-            senectus et netus et malesuada fames ac turpis egestas. Curabitur
-            tempor quis dolor a lacinia.
-          </p>
-          <ul>
-            <li>
-              Aliquam maximus tellus sed lacus venenatis, ac cursus eros mollis.
-            </li>
-            <li>In id ante sed sem pharetra molestie et vitae arcu.</li>
-            <li>Cras pharetra turpis at pretium elementum.</li>
-            <li>Donec ultrices felis vel lectus auctor iaculis.</li>
-          </ul>
-        </div>
       </div>
     </main>
   );
